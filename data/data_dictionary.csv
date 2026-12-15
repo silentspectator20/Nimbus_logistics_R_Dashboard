@@ -1,0 +1,27 @@
+table,column,description
+hires,hire_id / site_id / site_city / site_type,"One row per warehouse hire; 12 sites (Fulfilment Centre, Cross-dock, Cold Chain, Sort Hub)"
+hires,application_date / offer_date / joining_date,Process dates (time_to_hire_days = application to offer; offer_to_join_days = offer to joining)
+hires,job_role / hire_type / shift_assigned / shift_preferred,"Role, Permanent / Contract (third-party payroll) / Seasonal, shift"
+hires,source_channel / agency_name / recruiter_id,Sourcing channel and agency or contractor
+hires,age / gender / education / is_migrant / local_language_match,Candidate profile
+hires,prior_warehouse_exp_months / jobs_last_12m / last_job_tenure_months,Work history (last_job_tenure blank for freshers)
+hires,commute_km / company_transport_available / housing_provided,Commute and support
+hires,expected / offered / local_market wage (INR per month),"Candidate expectation, Nimbus offer and local market wage for the role"
+hires,interview_rounds / interview_score / physical_fitness_pass / background_check_days,Selection process
+hires,realistic_job_preview_given / joining_bonus_inr,Pre-joining actions
+hires,peak_season_hire / onboarding_batch_size,Joined in Sep-Nov surge; people onboarded at the same site in the same week
+hires,supervisor_id / supervisor_tenure_months,Line supervisor
+hires,orientation_done_day1 ... supervisor_1on1_week1,Onboarding checkpoint flags (blank if the person left before that checkpoint)
+hires,training_completion_pct_wk2 / first_2wk_overtime_hours,Known only after day 14
+hires,days_worked_first_45d / settlement_done,Known only AFTER the outcome (leakage)
+hires,left_within_45d,TARGET: 1 = left within 45 days of joining
+hires,exit_day / exit_type / exit_reason / left_within_90d,Exit details (blank if stayed); outcome columns - leakage if used as predictors
+hires,hiring_cost_inr / early_exit_cost_inr,"Sourcing cost per hire; total cost of an early exit (sourcing, training, onboarding, exit admin, vacancy cover)"
+onboarding_events,hire_id / event / scheduled_day / actual_day / status,9 onboarding checkpoints per hire; status = On time / Delayed / Not applicable (exited)
+onboarding_events,event_date / owner,Date and responsible function
+pulse_checks,hire_id / pulse_day / survey_date,New-joiner pulse on day 7 and day 21 (about 60% respond; non-response is informative)
+pulse_checks,overall_satisfaction / supervisor_support / workload_fair / felt_safe / intent_to_stay,1-5 ratings
+pulse_checks,would_recommend_0_10 / free_text_comment,eNPS-style score and comment (text for NLP)
+sourcing_costs,month / channel,Monthly record per sourcing channel
+sourcing_costs,applicants / hires / spend_inr,Funnel volume and spend
+sourcing_costs,replacement_guarantee_days / replacements_claimed / credit_inr,Agency / contractor free-replacement terms and claims
